@@ -1,245 +1,38 @@
-# NemoRDP Beta Launch - Implementation Status & Next Steps
+# NemoRDP — Implementation Status (Revalidated 2026-12-14)
 
-## ✅ Completed Features (Ready for Beta)
+> **Supersedes earlier beta-readiness claims in this file.** The prior checklist marked payment, crypto, webhook and provisioning features complete without sufficient end-to-end evidence. This repository is an engineering baseline, not a production-ready service. See [Implementation Audit](IMPLEMENTATION_AUDIT.md), [Security Assessment](SECURITY_AND_PRODUCTION_READINESS.md), and [Master Remediation Plan](MASTER_REMEDIATION_PLAN.md).
 
-### Backend (FastAPI)
-- [x] User authentication (JWT-based)
-- [x] Payment integration (Paystack + Crypto)
-- [x] RDP provisioning (Vultr + Contabo APIs)
-- [x] Instance management (reboot, terminate, extend)
-- [x] Email delivery system (credentials)
-- [x] Webhook handling (Paystack)
-- [x] Rate limiting (SlowAPI)
-- [x] Health check endpoint with service monitoring
-- [x] Celery background tasks
-- [x] Database models (User, Payment, RDPInstance, Ticket)
+## Code-observed status
 
-### Frontend (Next.js)
-- [x] Landing page
-- [x] Authentication pages (login/register)
-- [x] Dashboard with instance overview
-- [x] Server deployment flow (plan selection, payment)
-- [x] Payment method selection (Paystack/Crypto)
-- [x] Instance management UI (reboot, terminate, extend)
-- [x] Billing history page
-- [x] Support center (FAQ + ticket form)
-- [x] Settings page
-- [x] Mobile-responsive sidebar (Sheet component)
-- [x] Toast notifications (Sonner)
-- [x] Loading states and confirmations
-- [x] Premium email templates
+| Capability | Current status | Evidence / remaining work |
+|---|---|---|
+| Authentication | Partial | JWT/auth code exists; signing key and database password now require deployment configuration. Tenant authorization still needs systematic tests. |
+| Paystack | Unsafe mock path removed; incomplete | Payment service integration exists, but webhook in billing router is a stub. Need canonical webhook, amount/currency verification, idempotency and sandbox tests. |
+| Cryptocurrency | Disabled | Previous wallet/amount response was mock-only. No chain monitoring or settlement system exists. |
+| Vultr | Partial | API adapter exists; provider lifecycle, snapshot error handling and real sandbox verification remain. |
+| Contabo | Partial | API adapter exists; readiness polling and guest/RDP verification are incomplete. Linux bootstrap now uses a generated per-instance password, but storage remains plaintext. |
+| Provisioning | Partial | Celery task and service exist; durable idempotency, reconciliation, compensation and truthful ready-state transitions are missing. |
+| Instance management | Partial | Lifecycle methods exist but capability support differs by provider and requires contract tests. |
+| Frontend | Present; E2E unverified | UI routes and flows exist; each advertised action needs traceability to backend/provider side effects. |
+| Deployment | Present; unverified | Docker/NGINX/runbooks exist; production configuration and restore procedures require validation. |
+| Security | Blocked | Credentials remain stored in plaintext; payment verification and provider readiness need completion; historical Git secrets require rotation/history assessment. |
+| CI/testing | Not verified | Historical backend workflow used a placeholder rather than executing pytest. CI was skipped for the 2026-12-14 remediation pass. |
 
-### Infrastructure
-- [x] Docker Compose production setup
-- [x] PostgreSQL database
-- [x] Redis cache
-- [x] Celery worker + beat scheduler
-- [x] Environment configuration templates
+## Completed in the 2026-12-14 repository pass
+- Removed tracked `.env`, `.env.prod`, and root SQLite database from the current branch.
+- Removed tracked Python bytecode artifacts.
+- Required configured JWT signing and database secrets.
+- Removed mock Paystack success and missing-secret webhook acceptance; crypto checkout now returns not implemented.
+- Removed fake Contabo/Vultr lifecycle success paths where credentials are absent.
+- Removed credential values from provisioning task logs.
+- Replaced shared Linux cloud-init password with a per-instance generated password.
+- Added implementation, security and remediation documentation.
 
-### Security
-- [x] Password hashing (bcrypt)
-- [x] JWT authentication
-- [x] API rate limiting
-- [x] CORS configuration
-- [x] Input validation
+## Not completed
+- Credential encryption/migration and secret rotation/history cleanup.
+- Canonical Paystack webhook and real settlement verification.
+- Provider readiness polling, idempotent provisioning and reconciliation.
+- Live provider contract/E2E tests, frontend-to-provider traceability and production operations evidence.
 
-## 🚧 What's Missing for Beta Launch
-
-### Critical (Must Have)
-1. **Environment Configuration**
-   - [ ] Real Paystack API keys (test mode OK for beta)
-   - [ ] Real crypto wallet addresses
-   - [ ] SMTP credentials for email
-   - [ ] Strong SECRET_KEY and JWT_SECRET
-
-2. **Provider API Setup**
-   - [ ] Vultr API key (for Windows RDP)
-   - [ ] Contabo API credentials (for Linux RDP)
-   - [ ] Test provisioning with real APIs
-
-3. **Domain & Hosting**
-   - [ ] Register domain (e.g., nemordp.com)
-   - [ ] Set up DNS records
-   - [ ] Deploy to VPS or cloud provider
-   - [ ] Configure SSL/TLS
-
-4. **Testing**
-   - [ ] End-to-end user journey test
-   - [ ] Payment flow verification
-   - [ ] RDP provisioning test
-   - [ ] Email delivery test
-
-### Nice to Have (Can Add Later)
-- [ ] Admin dashboard
-- [ ] Advanced analytics
-- [ ] Multiple OS options (currently Windows/Linux basic)
-- [ ] GPU instances
-- [ ] Referral program
-- [ ] Live chat support
-
-## 📋 Beta Launch Roadmap
-
-### Phase 1: Local Testing (1-2 days)
-**Goal**: Verify everything works locally
-
-1. **Set up local environment**
-   ```bash
-   # Copy environment template
-   cp .env.prod.example .env
-   
-   # Generate secrets
-   openssl rand -hex 32  # For SECRET_KEY
-   openssl rand -hex 32  # For JWT_SECRET
-   
-   # Add to .env:
-   DATABASE_URL=postgresql://postgres:password@localhost:5432/nemordp
-   SECRET_KEY=<generated-secret>
-   JWT_SECRET=<generated-secret>
-   PAYSTACK_SECRET_KEY=sk_test_<your-test-key>
-   ```
-
-2. **Start services with Docker**
-   ```bash
-   docker-compose up -d
-   ```
-
-3. **Run setup test**
-   ```bash
-   python3 test_setup.py
-   ```
-
-4. **Test complete flow**
-   - Register account
-   - Deploy server (test payment)
-   - Verify email received
-   - Check dashboard
-
-### Phase 2: Production Setup (2-3 days)
-**Goal**: Deploy to production server
-
-1. **Provision VPS**
-   - Provider: DigitalOcean, Hetzner, or Vultr
-   - Specs: 2 vCPU, 4GB RAM minimum
-   - Cost: ~$10-20/month
-
-2. **Domain setup**
-   - Register domain
-   - Configure DNS:
-     - `A` record: `@` → Server IP
-     - `A` record: `www` → Server IP
-     - `A` record: `api` → Server IP
-
-3. **Server configuration**
-   ```bash
-   # Install Docker
-   curl -fsSL https://get.docker.com -o get-docker.sh
-   sh get-docker.sh
-   
-   # Clone repository
-   git clone <your-repo> /opt/nemordp
-   cd /opt/nemordp
-   
-   # Configure environment
-   cp .env.prod.example .env.prod
-   # Edit .env.prod with production values
-   
-   # Deploy
-   ./deploy.sh
-   ```
-
-4. **Configure monitoring**
-   - Set up Sentry (error tracking)
-   - Set up UptimeRobot (uptime monitoring)
-
-### Phase 3: Beta Testing (1 week)
-**Goal**: Test with real users
-
-1. **Invite beta users** (5-10 people)
-   - Friends/colleagues
-   - Tech community members
-   - Potential customers
-
-2. **Monitor closely**
-   - Check logs daily
-   - Respond to issues quickly
-   - Collect feedback
-
-3. **Iterate**
-   - Fix bugs
-   - Improve UX based on feedback
-   - Optimize performance
-
-### Phase 4: Public Launch (Week 2+)
-**Goal**: Open to public
-
-1. **Marketing**
-   - SEO optimization
-   - Social media announcement
-   - Product Hunt launch
-   - Tech forums (Reddit, HN)
-
-2. **Scale**
-   - Monitor server resources
-   - Add capacity as needed
-   - Optimize costs
-
-## 🎯 Success Metrics
-
-### Week 1 (Beta)
-- [ ] 5+ beta users signed up
-- [ ] 3+ successful RDP deployments
-- [ ] 95%+ provisioning success rate
-- [ ] <3 minute average delivery time
-- [ ] Zero critical bugs
-
-### Month 1
-- [ ] 10+ paying customers
-- [ ] $200+ MRR
-- [ ] 95%+ uptime
-- [ ] <24 hour support response time
-
-### Month 3
-- [ ] 50+ customers
-- [ ] $1,250+ MRR
-- [ ] 99%+ uptime
-- [ ] Ready for Series B (self-hosted infrastructure)
-
-## 🚀 Quick Start Commands
-
-### Local Development
-```bash
-# Start all services
-docker-compose up -d
-
-# View logs
-docker-compose logs -f
-
-# Stop all services
-docker-compose down
-
-# Run tests
-python3 test_setup.py
-```
-
-### Production Deployment
-```bash
-# One-command deploy
-./deploy.sh
-
-# Manual deploy
-docker-compose -f docker-compose.prod.yml up -d --build
-
-# Check status
-docker-compose -f docker-compose.prod.yml ps
-
-# View logs
-docker-compose -f docker-compose.prod.yml logs -f
-```
-
-## 📚 Documentation
-
-- **Quick Start**: `QUICKSTART.md`
-- **Beta Launch Checklist**: `beta_launch_checklist.md`
-- **Master Roadmap**: `docs/RDP-MASTER-ROADMAP.md`
-- **Execution Plan**: `docs/SERIES-A-B-EXECUTION.md`
-- **API Docs**: http://localhost:8000/docs (when running)
+## Release decision
+**Do not launch or process real customer payments yet.** Follow the phase gates in [Master Remediation Plan](MASTER_REMEDIATION_PLAN.md). No test suite or production deployment is claimed to have passed in this revalidation.
