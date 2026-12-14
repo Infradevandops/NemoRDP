@@ -61,7 +61,7 @@ def provision_rdp_task(self, user_id: int, order_id: str, os_type_str: str, plan
             result,
             os_type_str
         )
-        print(f"Provisioning successful for {order_id}. Credentials: {result}")
+        print(f"Provisioning task completed for order {order_id}; instance_id={rdp_instance.id}")
         
         return {"status": "success", "instance_id": rdp_instance.id}
         
