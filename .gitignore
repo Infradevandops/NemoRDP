@@ -1,30 +1,54 @@
-# General
+# OS / editor
 .DS_Store
-*.log
+Thumbs.db
 .idea/
 .vscode/
 
-# Python / Backend
-backend/__pycache__/
-backend/venv/
-backend/.env
-backend/.env.prod
-backend/*.db
-backend/.pytest_cache/
-backend/celerybeat-schedule
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+venv/
+.venv/
 
-# Node / Frontend
-frontend/node_modules/
-frontend/.next/
-frontend/.env
-frontend/.env.local
-frontend/out/
-frontend/build/
+# Node
+node_modules/
+.next/
+out/
+build/
+dist/
+.turbo/
 
-# Docker
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.prod.example
+!.env.production.example
+*.pem
+*.key
+*.crt
+*.cert
+
+# Local data and runtime state
+*.db
+*.sqlite
+*.sqlite3
 postgres_data/
+redis_data/
+celerybeat-schedule
+*.pid
+logs/
+*.log
 
-# Cleanup / Excluded
-RDPSaaS/
-docs/RDP-MASTER-ROADMAP.md
-*.roadmap
+# Generated artifacts
+coverage/
+.nyc_output/
+*.tmp
+*.bak
+*.swp
