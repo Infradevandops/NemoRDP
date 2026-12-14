@@ -46,4 +46,4 @@ class PaystackService:
         secret = self.secret_key.encode('utf-8')
         generated_signature = hmac.new(secret, payload, hashlib.sha512).hexdigest()
         
-        return generated_signature == signature
+        return hmac.compare_digest(generated_signature, signature)
