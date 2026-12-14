@@ -1,21 +1,19 @@
 # NemoRDP Master Remediation Plan
 
-This is the active engineering backlog. The full development → staging → production → post-launch lifecycle is in [DEVELOPMENT_TO_POST_LAUNCH_ROADMAP.md](DEVELOPMENT_TO_POST_LAUNCH_ROADMAP.md); page-level work is in [FRONTEND_PAGE_READINESS.md](FRONTEND_PAGE_READINESS.md). Existing Sprint 2 and Sprint 3 documents are historical references, not parallel workstreams.
+This is the active engineering backlog. The full development → staging → production → post-launch lifecycle is in [Development to Post-Launch Roadmap](DEVELOPMENT_TO_POST_LAUNCH_ROADMAP.md); frontend acceptance is in [Frontend Page Readiness](../Engineering/FRONTEND_PAGE_READINESS.md). Execute [the active sprint sequence](Sprints/README.md). Historical sprint documents are archived and are not parallel workstreams.
+
+## Initial launch boundary
+NemoRDP's initial launch uses its own external-provider API integrations. Its payment, provisioning, security, customer and support journeys must be independently complete. No future infrastructure programme or external platform integration is a launch dependency.
 
 ## Phase 0 — Containment (P0)
-- [x] Remove tracked `.env` and `.env.prod` from the current tree.
-- [ ] Rotate all potentially exposed secrets and assess Git history, branches, tags, artifacts and backups.
-- [x] Remove root SQLite database from the current tree.
+- [x] Remove tracked runtime environment files and root SQLite database from the current tree.
+- [ ] Rotate potentially exposed secrets and assess Git history, branches, tags, artifacts and backups.
 - [ ] Assess historical database contents for personal/customer data and preserve required data securely.
-- [x] Remove hardcoded JWT fallback and require deployment configuration.
-- [x] Remove default database password and require deployment configuration.
+- [x] Remove hardcoded JWT fallback and default database password.
 - [x] Fail closed on missing Paystack secret; remove mock success and automatic provisioning.
-- [x] Make webhook signature verification reject missing secret/signature.
-- [x] Disable mock provider success paths in production.
-- [x] Remove credential logging and replace shared cloud-init password with per-instance bootstrap password.
+- [x] Reject missing webhook signature/secret and disable mock provider success in production.
+- [x] Remove credential logging and replace shared bootstrap password with per-instance credentials.
 - [x] Fix ignore rules for environment files, databases, bytecode and generated artifacts.
-
-**Exit:** no tracked runtime secrets/data; no payment or provider success can be fabricated in production.
 
 ## Phase 1 — Payment correctness (P0/P1)
 - [ ] Implement one canonical Paystack webhook, signature validation, event allowlist and provider-side transaction verification.
@@ -28,7 +26,7 @@ This is the active engineering backlog. The full development → staging → pro
 ## Phase 2 — Provisioning and provider control (P1)
 - [ ] Add deployment job model and lifecycle: requested, queued, creating, configuring, verifying, active, failed, terminating, terminated.
 - [ ] Add provider capability registry, product/region/image validation and typed adapter contracts.
-- [ ] Poll Contabo until actual IP and guest/RDP readiness; do not mark ready on API acceptance alone.
+- [ ] Poll provider until actual IP, guest setup and RDP readiness; do not mark ready on API acceptance alone.
 - [ ] Add idempotent retries, compensation, orphan cleanup and provider/database reconciliation.
 - [ ] Do not claim configurable specs or GPU support until selected resources reach provider payload and are verified.
 
@@ -39,14 +37,15 @@ This is the active engineering backlog. The full development → staging → pro
 - [ ] Adopt migration tooling and documented rollback/restore procedure.
 - [ ] Define retention and deletion for credentials, payment events and logs.
 
-## Phase 4 — Commercial and operational maturity (P1/P2)
+## Phase 4 — Application, product and commercial maturity (P1/P2)
+- [ ] Complete instance detail API, support routing and all frontend customer journeys.
 - [ ] Build plan margin model from supplier cost, FX, bandwidth, storage, payment fees, refunds and failed deployments.
 - [ ] Add metering, customer usage, quota enforcement and billing reconciliation.
 - [ ] Add dashboards, alerting, request correlation, audit logs and incident runbooks.
 - [ ] Verify snapshots, backups, firewall, reverse DNS, startup scripts and metrics per provider.
 
-## Phase 5 — Production graduation (release gate)
-- [ ] Real backend test suite and provider/payment contract tests.
+## Phase 5 — Integration verification and production graduation (release gate)
+- [ ] Replace CI backend placeholder with executable tests; run backend/frontend suites and production build.
 - [ ] Purchase-to-ready E2E, duplicate webhook, retry, worker restart and rollback tests.
 - [ ] Security review, dependency scan, load/failure tests.
 - [ ] Backup restore drill and documented incident ownership.
@@ -56,9 +55,9 @@ This is the active engineering backlog. The full development → staging → pro
 - [ ] Monitor payment settlement, provisioning latency/failure, provider errors, queue health, abuse, support and gross margin.
 - [ ] Reconcile every payment to an order, provider resource and customer invoice.
 - [ ] Establish incident response, customer communication, backup/restore drills and rollback.
-- [ ] Add GPU, multi-provider and enterprise capabilities only after validation.
+- [ ] Add provider capabilities, GPU and enterprise features only after validation.
 
 ## Working rules
-- CI was skipped for this pass. Do not mark unrun tests as passing.
-- Update the existing implementation status only when evidence changes.
-- Keep one active plan; archive superseded sprint checklists rather than duplicating them.
+- CI was not intentionally run for the documentation restructuring. Do not mark unrun tests as passing.
+- Update implementation status only when evidence changes.
+- Keep one active plan; archived sprint checklists are historical reference only.
