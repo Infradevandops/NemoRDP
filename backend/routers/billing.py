@@ -94,6 +94,8 @@ async def initiate_payment(payment: PaymentInitiate, db: Session = Depends(get_d
     
     if payment.payment_method == "paystack":
         paystack_service = PaystackService()
+        if not paystack_service.secret_key:
+            raise HTTPException(status_code=503, detail="Paystack payments are temporarily unavailable.")
         
         # Initialize Transaction
         response = paystack_service.initialize_transaction(
@@ -102,24 +104,7 @@ async def initiate_payment(payment: PaymentInitiate, db: Session = Depends(get_d
             reference=order_id,
             callback_url="http://localhost:3000/dashboard?payment=success",
         )
-        
-        # FOR DEVELOPMENT ONLY: If no key, Auto-provision
-        if not paystack_service.secret_key:
-             # Auto-mark payment as success for dev
-             db_payment.status = "success"
-             db.commit()
 
-             provision_rdp_task.delay(
-                user_id=current_user.id,
-                order_id=order_id,
-                os_type_str=payment.os_type, 
-                plan=payment.plan,
-                user_email=current_user.email,
-                location=payment.location,
-                duration_days=duration_days,
-                os_specific_id=payment.os_specific_id,
-                ssh_key_ids=payment.ssh_key_ids
-            )
         
         return {
             "status": "pending",
@@ -129,23 +114,7 @@ async def initiate_payment(payment: PaymentInitiate, db: Session = Depends(get_d
             "duration": f"{payment.hours} hours" if payment.duration == "hourly" else payment.duration
         }
     elif payment.payment_method == "crypto":
-        if not payment.crypto_type:
-             raise HTTPException(status_code=400, detail="Crypto type is required for crypto payments")
-        
-        # Mock Address
-        mock_addresses = {
-            "BTC": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
-            "ETH": "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
-            "USDT": "TVc2C1iP9A6d7F3b3b3b3b3b3b3b3b3b3b"
-        }
-        
-        return {
-            "status": "pending",
-            "wallet_address": mock_addresses.get(payment.crypto_type, "Invalid Crypto Type"),
-            "amount": 0.001, # Mock amount
-            "currency": payment.crypto_type,
-             "order_id": order_id
-        }
+        raise HTTPException(status_code=501, detail="Cryptocurrency payments are not enabled. No wallet settlement service is configured.")
     
     raise HTTPException(status_code=400, detail="Invalid payment method")
 
