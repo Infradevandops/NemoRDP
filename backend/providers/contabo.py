@@ -3,6 +3,7 @@ import base64
 import asyncio
 from typing import Dict, List
 import os
+import secrets
 
 class ContaboProvider:
     def __init__(self, client_id: str = None, client_secret: str = None):
@@ -61,6 +62,7 @@ class ContaboProvider:
             "x-trace-id": order_id
         }
         
+        self.instance_password = secrets.token_urlsafe(24)
         payload = {
             "imageId": image_id,
             "productId": product_id,
@@ -94,13 +96,13 @@ class ContaboProvider:
              "provider_id": str(instance_id),
              "ip_address": "Pending", # Contabo might take time to assign IP
              "username": "ubuntu",
-             "password": "CheckEmailOrReset", # Contabo often sends via email or requires reset
+             "password": self.instance_password, # Contabo often sends via email or requires reset
              "status": "provisioning"
         }
 
     def _get_ubuntu_desktop_script(self) -> str:
         """Cloud-init script for Ubuntu Desktop with RDP"""
-        return """#cloud-config
+        return f"""#cloud-config
 packages:
   - ubuntu-desktop-minimal
   - xrdp
@@ -111,7 +113,7 @@ runcmd:
   - systemctl enable xrdp
   - systemctl start xrdp
   - ufw allow 3389
-  - echo 'ubuntu:NemoRDP2024!' | chpasswd
+  - echo 'ubuntu:{self.instance_password}' | chpasswd
   - adduser ubuntu sudo
   - sed -i 's/^#*WaylandEnable=false/WaylandEnable=false/' /etc/gdm3/custom.conf
   - ufw allow 3389
