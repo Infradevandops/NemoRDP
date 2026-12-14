@@ -4,7 +4,7 @@
 **Source of truth:** [Marketplace Page Catalogue](../../Engineering/MARKETPLACE_PAGE_CATALOG.md).
 
 ## Goal
-Build the complete launch-grade RDP marketplace and self-service customer portal. Initial launch uses the project's own external-provider API integrations. A page is not done merely because its route renders.
+Build the complete launch-grade RDP marketplace and self-service customer portal. Initial launch uses this project's own external-provider API integrations. A page is not done merely because its route renders.
 
 ## A. Public marketplace pages (P0)
 - [ ] Build searchable/filterable `/products` catalogue with only purchasable provider-verified SKUs.
@@ -48,6 +48,13 @@ Build the complete launch-grade RDP marketplace and self-service customer portal
 ## Conditional and later scope
 - [ ] Usage metrics, backups, snapshots, network/firewall, reinstall and resize only when provider support, cost and lifecycle are verified.
 - [ ] API keys, customer webhooks, public API docs and partner/reseller capabilities are later work after stable API contracts, quotas and security review.
+
+## Explicitly out of scope for this sprint
+- Post-expiry runtime carryover, runtime wallet/usage bank, or continued compute access after the paid provider term.
+- First-party RDP hosting, hypervisor fleet, Proxmox deployment or migration off external providers.
+- Any billing exception that would require NemoRDP to keep paying an external provider after the customer's paid term without a separately funded and contracted basis.
+
+The normal provider-backed purchase → payment verification → provisioning → renewal → expiry/suspension lifecycle remains authoritative. See [Internal Blueprint](../../Internal/blueprint.md) for the Series B/C future concept.
 
 ## Acceptance
 - [ ] All P0 routes in the page catalogue implemented and individually accepted.
