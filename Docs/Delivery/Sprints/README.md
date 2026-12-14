@@ -10,4 +10,7 @@ Use [Marketplace Page Catalogue](../../Engineering/MARKETPLACE_PAGE_CATALOG.md) 
 | [3](SPRINT-3-STAGING-AND-LAUNCH.md) | Staging and production | P0 route E2E and launch gates passed |
 | [4](SPRINT-4-POST-LAUNCH-OPERATIONS.md) | Post-launch | Monitoring, reconciliation and support maturity |
 
+## Explicitly deferred strategic work
+First-party RDP hosting and post-expiry paid-runtime entitlements are **Series B/C future work only**, after NemoRDP owns and operates the hosting infrastructure and an investment/economics gate is approved. They are not a current sprint, launch requirement or provider-backed customer promise. See [Internal Blueprint](../../Internal/blueprint.md).
+
 Historical sprint plans remain in [Archive](Archive/README.md). API keys and customer webhooks are later, not launch blockers.
