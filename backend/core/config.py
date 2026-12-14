@@ -5,7 +5,9 @@ class Settings:
     PROJECT_VERSION: str = "1.0.0"
     
     POSTGRES_USER: str = os.getenv("POSTGRES_USER", "user")
-    POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "password")
+    POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
+    if not POSTGRES_PASSWORD:
+        raise RuntimeError("POSTGRES_PASSWORD must be configured; refusing to use a default database password.")
     POSTGRES_SERVER: str = os.getenv("POSTGRES_SERVER", "localhost")
     POSTGRES_PORT: str = os.getenv("POSTGRES_PORT", "5432") # default postgres port is 5432
     POSTGRES_DB: str = os.getenv("POSTGRES_DB", "nemordp")
