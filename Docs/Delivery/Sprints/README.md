@@ -1,13 +1,13 @@
 # NemoRDP Active Sprint Sequence
 
-The following sequence is the current proposed execution order. Existing Sprint 1–3 documents are retained under Archive as historical planning references and are not separate active workstreams.
+Use [Marketplace Page Catalogue](../../Engineering/MARKETPLACE_PAGE_CATALOG.md) as route source of truth. This is proposed execution order, not a completion report.
 
-| Sprint | Focus | Exit condition |
+| Sprint | Focus | Exit |
 |---|---|---|
-| [Sprint 0](SPRINT-0-SECURITY-CONTAINMENT.md) | Security and repository containment | Credential/history review and secure production configuration |
-| [Sprint 1](SPRINT-1-PAYMENT-AND-PROVISIONING.md) | Payment and provider lifecycle | Verified payment-to-ready RDP flow through external provider APIs |
-| [Sprint 2](SPRINT-2-APPLICATION-AND-API-COMPLETION.md) | Frontend and API completion | All customer journeys and support routes verified |
-| [Sprint 3](SPRINT-3-STAGING-AND-LAUNCH.md) | Staging and production launch | Signed staging and production acceptance |
-| [Sprint 4](SPRINT-4-POST-LAUNCH-OPERATIONS.md) | Post-launch stabilization | Reconciliation, support, monitoring and margin visibility |
+| [0](SPRINT-0-SECURITY-CONTAINMENT.md) | Security containment | Credential/history review and safe config |
+| [1](SPRINT-1-PAYMENT-AND-PROVISIONING.md) | Payment/provider lifecycle | Verified paid-to-RDP-ready flow |
+| [2](SPRINT-2-APPLICATION-AND-API-COMPLETION.md) | Marketplace/customer/admin pages | All P0 routes individually accepted |
+| [3](SPRINT-3-STAGING-AND-LAUNCH.md) | Staging and production | P0 route E2E and launch gates passed |
+| [4](SPRINT-4-POST-LAUNCH-OPERATIONS.md) | Post-launch | Monitoring, reconciliation and support maturity |
 
-Historical sprint plans are in [Archive](Archive/README.md). Do not reactivate them without reconciling each task against current code and this sequence.
+Historical sprint plans remain in [Archive](Archive/README.md). API keys and customer webhooks are later, not launch blockers.
