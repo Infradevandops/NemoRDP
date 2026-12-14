@@ -1,3 +1,5 @@
+> **Historical draft — superseded 2026-12-14.** This sprint plan contains dated assumptions and/or code examples that may not match the current repository. Do not execute this checklist as a separate active sprint. Reconcile any useful tasks against [Master Remediation Plan](MASTER_REMEDIATION_PLAN.md) and [Implementation Audit](IMPLEMENTATION_AUDIT.md) first.
+
 # NemoRDP - Series A Sprint 3 (Week 5-6)
 *Dashboard Enhancement & Production Launch*
 
