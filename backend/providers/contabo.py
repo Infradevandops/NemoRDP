@@ -117,7 +117,6 @@ runcmd:
   - adduser ubuntu sudo
   - sed -i 's/^#*WaylandEnable=false/WaylandEnable=false/' /etc/gdm3/custom.conf
   - ufw allow 3389
-  - echo 'ubuntu:NemoRDP2024!' | chpasswd
   - adduser ubuntu sudo
   - sed -i 's/^#*WaylandEnable=false/WaylandEnable=false/' /etc/gdm3/custom.conf
   - systemctl restart gdm3
