@@ -39,8 +39,8 @@ class ContaboProvider:
 
     async def create_linux_instance(self, order_id: str, location: str = "EU", plan: str = "basic", image_id: str = "ubuntu-22.04", ssh_keys: List[int] = None) -> Dict:
         """Create Linux Instance (Contabo)"""
-        if not self.client_id:
-             return {"id": "mock-contabo-id", "ip": "10.0.0.1"}
+        if not self.client_id or not self.client_secret:
+             raise RuntimeError("Contabo credentials are required; mock provisioning is disabled.")
              
         if not self.token:
              await self.get_access_token()
@@ -124,8 +124,8 @@ runcmd:
 
     async def reboot_instance(self, instance_id: str) -> bool:
         """Reboot instance"""
-        if not self.client_id:
-            return True
+        if not self.client_id or not self.client_secret:
+            raise RuntimeError("Contabo credentials are required for this operation.")
         
         # Note: Contabo API needs Token here, so ensure token is refreshed if expired
         if not self.token:
@@ -165,8 +165,8 @@ runcmd:
 
     async def get_instance_vnc_url(self, instance_id: str) -> str:
         """Get VNC URL for instance"""
-        if not self.client_id:
-             return "http://mock-vnc-url.com"
+        if not self.client_id or not self.client_secret:
+             raise RuntimeError("Contabo credentials are required for console access.")
              
         if not self.token:
              await self.get_access_token()
@@ -190,8 +190,8 @@ runcmd:
 
     async def create_snapshot(self, instance_id: str, name: str = "") -> dict:
         """Create snapshot (Contabo)"""
-        if not self.client_id:
-            return {"id": "mock-snap-c1", "status": "active"}
+        if not self.client_id or not self.client_secret:
+            raise RuntimeError("Contabo credentials are required for snapshots.")
             
         if not self.token: await self.get_access_token()
         
@@ -209,7 +209,7 @@ runcmd:
 
     async def list_snapshots(self, instance_id: str) -> list:
         """List snapshots for instance"""
-        if not self.client_id: return []
+        if not self.client_id or not self.client_secret: raise RuntimeError("Contabo credentials are required to list snapshots.")
         if not self.token: await self.get_access_token()
         
         headers = {"Authorization": f"Bearer {self.token}"}
@@ -224,7 +224,7 @@ runcmd:
 
     async def restore_snapshot(self, instance_id: str, snapshot_id: str) -> bool:
         """Rollback snapshot"""
-        if not self.client_id: return True
+        if not self.client_id or not self.client_secret: raise RuntimeError("Contabo credentials are required to restore snapshots.")
         if not self.token: await self.get_access_token()
         
         headers = {"Authorization": f"Bearer {self.token}"}
