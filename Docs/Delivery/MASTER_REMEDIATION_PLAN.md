@@ -42,3 +42,15 @@ This is the active backlog. Route scope and acceptance live in [Marketplace Page
 - [ ] Review funnel, checkout abandonment, support topics and customer feedback.
 - [ ] Add features/providers only after operational and economic validation.
 
+## Phase 6 — Series B/C first-party hosting and entitlement evolution (FUTURE / NOT SCHEDULED)
+- [ ] Reassess only after approved investment and NemoRDP is operating its own RDP hosting infrastructure.
+- [ ] Validate first-party capacity, licensing, network, security, support, disaster recovery and unit economics.
+- [ ] Design an auditable entitlement ledger that separates subscription calendar validity from paid runtime and other usage balances.
+- [ ] Define whether eligible purchased runtime remains consumable after calendar expiry; define stopped/retained/reactivation states and all costs before making a customer promise.
+- [ ] Meter runtime and resource usage from authoritative first-party host telemetry; reconcile duplicate/missing events, refunds and chargebacks.
+- [ ] Add capacity admission controls, idle-resource policies, quotas and retention limits before enabling post-expiry consumption.
+- [ ] Pilot with explicit customer terms and measured economics before general availability.
+
+**Hard boundary:** this future phase does not alter current provider-backed purchase, billing, renewal, suspension or expiry behaviour. Do not implement post-expiry runtime carryover, a usage wallet or free continuation while external provider APIs are supplying the RDP capacity.
+
+See [Internal Blueprint](../Internal/blueprint.md) and [Internal Planning Index](../Internal/README.md).
