@@ -1,50 +1,30 @@
-# NemoRDP - API-Powered RDP Marketplace
+# NemoRDP
 
-**The High-Velocity, Zero-Maintenance RDP Standalone Seller.**
+NemoRDP is an RDP / cloud-desktop SaaS codebase with a FastAPI backend, frontend application, asynchronous provisioning, and Vultr/Contabo provider integrations.
 
-NemoRDP is a specialized release of the RDP SaaS platform optimized for high-volume reselling. It utilizes a lean, API-driven runtime to provision virtual desktops instantly via global cloud providers.
+## Current implementation
+The repository contains the baseline account, billing, provider and provisioning foundations, alongside planning material for beta launch, deployment and provider capabilities.
 
----
+**Status: engineering baseline / not production-ready.** Payment confirmation, provider readiness, credential protection, idempotency, database lifecycle and operational evidence remain incomplete. Mock payment and provider behaviour must not be used to represent a real paid deployment.
 
-## 🚀 The Standalone Blueprint
+## Stack
+- Backend: FastAPI, SQLAlchemy, PostgreSQL
+- Jobs: Celery and Redis
+- Providers: Vultr and Contabo adapters
+- Payments: Paystack integration scaffolding
+- Frontend: application under `frontend/`
 
-NemoRDP is designed to operate as a standalone business unit using "Series One" infrastructure architecture:
+## Setup
+Use the tracked example environment files as templates. Create local runtime environment files and configure strong unique secrets, provider credentials, database/Redis URLs, payment callback URL and frontend origin. Never commit environment files, database files, signing keys or customer credentials.
 
-1.  **API-First Provisioning**: Utilizes the "100 runtime" provider API keys for instant inventory.
-2.  **Zero CapEx**: No hardware to maintain. Scale instantly by increasing API quotas.
-3.  **Cross-Provider Compatibility**: Native support for **Vultr** (Windows/GPU) and **Contabo** (Linux).
-4.  **Instant Deployment**: From payment to desktop credentials in under 5 minutes.
+## Documentation
+Start with [docs/README.md](docs/README.md). Existing API, deployment, provider-gap and sprint documents remain available. The current code-backed implementation audit, security assessment and master remediation sequence are linked from the index.
 
-## 🛠️ Technology Stack
+## Release status
+CI was not run during the latest repository remediation pass. The historical workflow contains a backend placeholder rather than a real pytest run; do not treat that placeholder as test evidence. No live provider deployment, Paystack settlement, security certification or production smoke test is claimed.
 
--   **Frontend**: Next.js 14 + Shadcn UI + Tailwind CSS
--   **Backend**: FastAPI (Python)
--   **Task Worker**: Celery + Redis
--   **Database**: PostgreSQL
--   **Integration**: Vultr API & Contabo API
+## Product direction
+The roadmap may include richer provider management, GPU resources and enterprise features. A feature is available only when the frontend request, backend persistence, provider operation, customer state and acceptance evidence are all connected.
 
-## 📋 First Launch Requirements
-
-To launch NemoRDP as a standalone seller, configure the following:
-
--   **Runtime Keys**: Vultr API Key (with 100+ instance limit)
--   **Payments**: Paystack Secret Key
--   **Email**: SMTP Credentials (SendGrid/Mailgun)
--   **Infrastructure**: A standard Ubuntu 22.04 VPS for the control plane
-
-## 📈 Roadmap
-
-### Phase 1: Pure Reselling (Current)
--   [x] Mock API Testing Mode
--   [ ] Production API Integration
--   [ ] Automated Expiry Management
--   [ ] Hourly Usage Metering
-
-### Phase 2: Optimization
--   [ ] Multi-region redundancy
--   [ ] Advanced Firewall Management
--   [ ] Team seating/sharing
-
----
-
-*Powered by the AtlanticRDP Series One Core Architecture.*
+## License
+See the repository license file.
