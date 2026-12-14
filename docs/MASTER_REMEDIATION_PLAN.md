@@ -1,10 +1,12 @@
 # NemoRDP Master Remediation Plan
 
-This is the single active delivery sequence. Existing Sprint 2 and Sprint 3 documents remain historical references until reconciled; do not run overlapping checklists as separate workstreams.
+This is the active engineering backlog. The full development → staging → production → post-launch lifecycle is in [DEVELOPMENT_TO_POST_LAUNCH_ROADMAP.md](DEVELOPMENT_TO_POST_LAUNCH_ROADMAP.md); page-level work is in [FRONTEND_PAGE_READINESS.md](FRONTEND_PAGE_READINESS.md). Existing Sprint 2 and Sprint 3 documents are historical references, not parallel workstreams.
 
 ## Phase 0 — Containment (P0)
-- [ ] Remove tracked `.env` and `.env.prod`; rotate all potentially exposed secrets and assess Git history.
-- [ ] Remove root SQLite database from version control after preserving any needed data and assessing its contents.
+- [x] Remove tracked `.env` and `.env.prod` from the current tree.
+- [ ] Rotate all potentially exposed secrets and assess Git history, branches, tags, artifacts and backups.
+- [x] Remove root SQLite database from the current tree.
+- [ ] Assess historical database contents for personal/customer data and preserve required data securely.
 - [x] Remove hardcoded JWT fallback and require deployment configuration.
 - [x] Remove default database password and require deployment configuration.
 - [x] Fail closed on missing Paystack secret; remove mock success and automatic provisioning.
@@ -49,6 +51,12 @@ This is the single active delivery sequence. Existing Sprint 2 and Sprint 3 docu
 - [ ] Security review, dependency scan, load/failure tests.
 - [ ] Backup restore drill and documented incident ownership.
 - [ ] Production evidence: deployed SHA, TLS/security headers, smoke results, monitoring and provider-side resource proof.
+
+## Phase 6 — Post-launch operations and growth (P1/P2)
+- [ ] Monitor payment settlement, provisioning latency/failure, provider errors, queue health, abuse, support and gross margin.
+- [ ] Reconcile every payment to an order, provider resource and customer invoice.
+- [ ] Establish incident response, customer communication, backup/restore drills and rollback.
+- [ ] Add GPU, multi-provider and enterprise capabilities only after validation.
 
 ## Working rules
 - CI was skipped for this pass. Do not mark unrun tests as passing.
