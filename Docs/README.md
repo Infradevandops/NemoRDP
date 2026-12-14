@@ -8,6 +8,7 @@ Maintained documentation root. Start with delivery status and active sprints; us
 - [Active sprint sequence](Delivery/Sprints/README.md)
 
 ## Engineering
+- [Marketplace page catalogue](Engineering/MARKETPLACE_PAGE_CATALOG.md) — required storefront, customer, admin and later API routes with priorities and acceptance.
 - [API integration guide](Engineering/API-INTEGRATION-GUIDE.md)
 - [Provider feature gaps](Engineering/MISSING_PROVIDER_FEATURES.md)
 - [Implementation audit](Engineering/IMPLEMENTATION_AUDIT.md)
