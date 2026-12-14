@@ -1,39 +1,42 @@
-# NemoRDP Implementation Audit
+# NemoRDP — Implementation Audit
 
-**Audit basis:** current `main` source inspection. CI was not run. This is not a production certification.
+**Audit basis:** current main source and frontend route tree, reviewed 2026-12-14. CI was not intentionally run. This is not production certification.
 
 ## Implemented foundations
-- FastAPI backend, SQLAlchemy persistence, JWT authentication scaffolding.
-- Celery task-based provisioning workflow and Redis integration.
-- Vultr Windows and Contabo Linux adapter classes.
-- Paystack integration scaffolding and billing route.
-- Frontend and deployment artifacts.
-- Planning documentation for beta, deployment, provider gaps and enterprise direction.
+- FastAPI backend, SQLAlchemy persistence and JWT authentication.
+- Celery task-based provisioning and Redis integration.
+- Vultr Windows and Contabo Linux provider adapter classes.
+- Paystack initialization scaffolding and billing routes.
+- Frontend customer/admin route foundations and Docker/deployment artifacts.
+- 20 App Router page/layout files.
 
 ## Material implementation gaps
-| Area | Observed state | Required work |
+
+| Area | Current observation | Required work |
 |---|---|---|
-| Payment initialization | Missing Paystack key produces mock checkout/success; billing auto-marks payment successful and provisions | Fail closed; no paid side effects without verified provider transaction |
-| Webhook | Billing webhook is a stub; signature verifier accepts missing secret | Implement one canonical verified webhook and payment ledger transition |
-| Crypto | Static sample wallet addresses and fixed mock amount | Disable until wallet allocation, chain monitoring, confirmations, refunds and reconciliation exist |
-| FX | Fixed USD/NGN conversion constant | Use a sourced, timestamped quote and store quote/fees on order |
-| Provider fallback | Contabo can return fake instance ID/IP when credentials are missing | No mock success outside isolated tests; provider readiness and reconciliation |
-| Linux guest setup | Shared password embedded in cloud-init; duplicate setup commands | Per-instance secret/bootstrap, hardened firewall and verified guest readiness |
-| Provisioning | Task stores provider response directly and logs credentials | Durable idempotency, lifecycle state machine, encrypted secrets, redacted logs |
-| Instance state | Contabo can return `provisioning` while task/email flow treats operation as completed | Do not send ready credentials until IP, guest agent/RDP and health checks pass |
-| Schema lifecycle | No complete migration/rollback discipline established in inspected path | Versioned migrations, backup/restore and release migration gate |
-| CI evidence | Backend job previously used a placeholder instead of running pytest; frontend job failed | Replace placeholder with executable tests; report skipped/not run honestly |
+| Payment initialization | Missing Paystack configuration now fails closed; crypto checkout is disabled | Complete provider-side verification, payment ledger, canonical webhook, idempotency and refunds |
+| Billing webhook | Billing router webhook returns only received; no payment settlement/provisioning transition occurs | Implement one canonical signed webhook with atomic payment transition |
+| Other webhook route | Separate webhook has incomplete metadata and duplicate-processing approach | Consolidate and retire duplicate path after compatibility review |
+| FX/callback | Fixed USD/NGN mock rate and localhost callback remain | Sourced timestamped FX quote and configured public callback |
+| Provider readiness | Provider adapters exist but readiness/lifecycle behaviour is not proven end-to-end | Sandbox contract tests, readiness polling, truthful state and reconciliation |
+| Linux guest setup | Static shared password removed; generated per-instance password is used | Encrypt it at rest and ensure secure retrieval/rotation |
+| Credential handling | Instance model stores password in a normal string field | Managed-key encryption, strict retrieval, audit and retention |
+| Provisioning | Celery task exists but durable job/idempotency/reconciliation are not established | State machine, outbox, retries, compensation and orphan cleanup |
+| Schema lifecycle | Startup calls Base.metadata.create_all; no versioned migration system was found | Add migrations and rollback gate |
+| Backend wiring | Support router is included twice; request-ID middleware mutates private request-header internals | Correct duplicate route and middleware implementation |
+| CI evidence | Backend workflow echoes a placeholder instead of executing pytest | Replace placeholder with real tests; do not mark placeholder as pass |
 
-## Architecture and product gaps
-- Provider selection is based mainly on OS type, not a provider capability/availability/cost scheduler.
-- Plan mapping is fixed to a small set of provider SKUs; configurable CPU/RAM/storage/GPU cannot be assumed to provision as requested.
-- No demonstrated provider reconciliation loop for orphaned, deleted, expired or externally modified instances.
-- Provider-specific capabilities (firewall, reverse DNS, backups, startup scripts, metrics, snapshots) need an explicit capability matrix.
-- Payment, instance provisioning and customer notification need a durable order/deployment state machine with idempotent side effects.
+## Frontend and route findings
+- 20 page/layout files exist. See [Frontend Page Readiness](FRONTEND_PAGE_READINESS.md).
+- Instance detail page fetches the entire instance list and filters locally; a TODO requests a single-instance endpoint. Add authorized GET /instances/{id}.
+- Support ticket form calls /api/support/tickets, but no matching Next.js App Router API route was found in the tracked tree.
+- Many pages fall back to http://localhost:8000 if NEXT_PUBLIC_API_URL is absent.
+- UI presence does not prove backend authorization, provider side effects or error handling.
 
-## Acceptance evidence
-- Executable backend tests, not echo/placeholders.
-- Paystack sandbox tests for valid, invalid, duplicate, delayed and mismatched-amount events.
-- Provider contract tests with sanitized fixtures and sandbox create/readiness/terminate evidence.
-- Purchase-to-ready E2E test plus retry, timeout, duplicate event and worker restart tests.
-- Reconciliation and orphan cleanup tests.
+## Acceptance evidence required
+- Backend unit/integration tests against PostgreSQL and Redis.
+- Payment tests for valid, invalid, duplicate, delayed, refunded and mismatched events.
+- Provider contract and sandbox create/readiness/lifecycle/terminate tests.
+- Purchase-to-ready browser E2E, retries, worker restart and compensation.
+- Tenant isolation/admin authorization tests.
+- Frontend lint, unit tests, production build and route smoke tests.
