@@ -145,8 +145,8 @@ runcmd:
 
     async def delete_instance(self, instance_id: str) -> bool:
         """Delete instance"""
-        if not self.client_id:
-            return True
+        if not self.client_id or not self.client_secret:
+            raise RuntimeError("Contabo credentials are required for this operation.")
             
         if not self.token:
              await self.get_access_token()
