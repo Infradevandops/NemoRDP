@@ -2,6 +2,10 @@
 
 Maintained documentation root. Start with delivery status and active sprints; use engineering and operations references for implementation and deployment.
 
+## Internal strategy
+- [Focused internal blueprint](Internal/blueprint.md): future paid-runtime preservation and usage entitlements, gated on Series B/C and first-party RDP hosting.
+- [Internal planning index](Internal/README.md) — historical business and platform planning documents; assumptions are not current verified financial or delivery commitments.
+
 ## Delivery
 - [Development-to-post-launch roadmap](Delivery/DEVELOPMENT_TO_POST_LAUNCH_ROADMAP.md)
 - [Master remediation plan](Delivery/MASTER_REMEDIATION_PLAN.md)
@@ -26,9 +30,6 @@ Maintained documentation root. Start with delivery status and active sprints; us
 
 ## Product
 - [Beta launch checklist](Product/BETA_LAUNCH_CHECKLIST.md)
-
-## Internal planning
-- [Internal planning index](Internal/README.md) — historical business and platform planning documents; assumptions are not current verified financial or delivery commitments.
 
 ## Governance
 NemoRDP is not production-ready until payment settlement, provider readiness, credential protection, migrations, tenant isolation, staging and operational acceptance are evidenced. A green CI placeholder is not a test pass.
