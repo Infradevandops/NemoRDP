@@ -1,3 +1,11 @@
+## 2026-12-14 — Future first-party entitlement strategy
+
+- Added `Docs/Internal/blueprint.md` to record the future post-expiry paid-runtime preservation concept.
+- Explicitly gated the capability on Series B/C, approved first-party RDP hosting, metering, capacity controls and validated unit economics.
+- Reaffirmed that external-provider purchase, billing, renewal and expiry rules remain unchanged; no current runtime wallet or post-expiry continuation is in scope.
+- Linked the focused blueprint from the internal planning index, master remediation plan, sprint sequence and Sprint 2 exclusions.
+- Documentation-only change; application code and CI were not run.
+
 ## 2026-12-14 — Delivery lifecycle and page readiness
 
 - Added a complete development-to-post-launch delivery lifecycle with development, integration, staging, production release, stabilization and scale gates.
