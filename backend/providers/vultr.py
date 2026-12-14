@@ -95,7 +95,7 @@ class VultrProvider:
     async def delete_instance(self, instance_id: str) -> bool:
         """Delete instance"""
         if not self.api_key:
-            return True
+            raise RuntimeError("Vultr API key is required for this operation.")
 
         async with httpx.AsyncClient() as client:
             response = await client.delete(
@@ -119,7 +119,7 @@ class VultrProvider:
     async def create_snapshot(self, instance_id: str, description: str = "") -> dict:
         """Create a snapshot of the instance"""
         if not self.api_key:
-            return {"id": "mock-snap-1", "status": "pending"}
+            raise RuntimeError("Vultr API key is required for snapshots.")
 
         async with httpx.AsyncClient() as client:
             response = await client.post(
@@ -136,7 +136,7 @@ class VultrProvider:
     async def list_snapshots(self, instance_id: str = None) -> list:
         """List snapshots, optionally filtered by instance"""
         if not self.api_key:
-            return []
+            raise RuntimeError("Vultr API key is required to list snapshots.")
 
         async with httpx.AsyncClient() as client:
             response = await client.get(
