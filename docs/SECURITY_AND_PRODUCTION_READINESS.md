@@ -1,30 +1,39 @@
-# NemoRDP Security and Production Readiness
+# NemoRDP — Security and Production Readiness
 
-**Current assessment: NOT PRODUCTION READY.**
+**Current assessment: NOT PRODUCTION READY.** Reviewed against current main source on 2026-12-14.
 
-## Critical blockers
-1. **Tracked environment files:** `.env` and `.env.prod` are present in the Git tree. Remove from the current tree, rotate every potentially exposed credential, and assess history exposure. Deleting latest versions does not remove historical blobs.
-2. **JWT secret:** backend configuration contains a hardcoded fallback signing key. Require a high-entropy deployment secret and fail startup when absent.
-3. **Payment bypass:** missing Paystack configuration can generate mock success; billing marks payment successful and queues provisioning. This is a direct revenue and infrastructure-abuse risk.
-4. **Webhook authenticity:** signature verification accepts requests when the secret is absent; billing webhook itself is a stub.
-5. **Guest password:** cloud-init embeds a fixed Linux account password. Replace with per-instance bootstrap credentials or key-based setup.
-6. **Credential handling:** task logs provider results containing credentials; instance passwords are stored as ordinary database fields. Remove logging, encrypt secrets at rest, restrict access and rotate credentials.
-7. **Mock provider responses:** Contabo missing-credential paths return fake instance data and several lifecycle methods can report success without a provider call.
-8. **Tracked local database:** root `nemordp.db` is committed. Confirm it contains no customer/test secrets or personal data; remove it from version control and rotate/reset any exposed records as appropriate.
+## Containment completed in current branch
+- Runtime environment files and root SQLite database were removed from the current tracked tree.
+- Tracked Python bytecode was removed and ignore rules corrected.
+- JWT signing secret and database password now require deployment configuration.
+- Paystack missing-configuration paths fail closed; missing webhook signature/secret is rejected.
+- Mock crypto checkout and fake provider success paths were disabled.
+- Provisioning task output no longer prints provider credentials; shared static Linux bootstrap password was removed and generated per-instance credentials are used.
 
-## High priority
-- Idempotent payment ledger and canonical webhook.
-- Verify provider-side amount, currency, reference and transaction status.
-- Database migrations for secret encryption and lifecycle/payment fields.
-- Tenant/instance ownership authorization tests.
-- Configurable CORS, callback URLs and production origins.
-- Remove fixed FX assumptions; price from auditable provider cost and FX snapshots.
-- TLS ingress, security headers, secret redaction, rate limits and audit trails.
-- Readiness/liveness endpoints that correctly represent database and queue availability.
-- Backups, restore drill, provider reconciliation, monitoring and incident response.
+This does not prove historical Git objects, branches, tags, Actions artifacts, logs or backups are clean. Rotate potentially exposed credentials and assess historical database contents.
+
+## Remaining critical blockers
+1. **Historical secret/data exposure:** rotate Paystack, Vultr, Contabo, database, SMTP, JWT and other credentials that may have existed in Git history. Review historical database blobs for personal/customer data and assess history rewrite/invalidation.
+2. **Credential storage:** the instance model still stores password in a normal database string column and the detail UI displays it. Implement managed-key encryption, owner-only retrieval, audit logging and retention/deletion.
+3. **Payment correctness:** the billing webhook currently returns only received; it does not settle payment or dispatch provisioning. The separate webhook route contains an incomplete metadata/idempotency approach. Consolidate to one canonical verified handler.
+4. **Payment validation:** verify HMAC signature, event allowlist, reference, amount, currency and provider-side transaction status; persist immutable events and enforce idempotency, refund and reconciliation.
+5. **Provider readiness:** validate every Vultr/Contabo lifecycle operation against sandbox resources; do not treat API acceptance as guest/RDP readiness. Add capability-aware operations and provider/database reconciliation.
+6. **Deployment configuration:** billing retains a fixed USD/NGN mock FX rate and localhost callback URL; CORS also assumes localhost. These must be environment/configuration driven.
+7. **Application wiring:** backend main includes the support router twice and request-ID middleware mutates private request-header internals. Correct and test route registration/middleware.
+8. **Production test evidence:** CI backend job still echoes a placeholder instead of executing pytest. Frontend workflow failures must be resolved; skipped/placeholder tests are not passes.
+
+## High-priority controls
+- Versioned database migrations and rollback policy; remove create_all as production schema strategy.
+- Tenant/instance ownership checks and server-side admin RBAC.
+- Rate limits and abuse controls for auth, password reset, deployment and expensive provider actions.
+- TLS-only ingress, HSTS, CSP, secure cookies and restrictive CORS.
+- Structured logs with secrets redacted, request correlation and audit trails.
+- Separate liveness/readiness checks for database, Redis and workers.
+- Backup, restore drill, incident response, alerting and provider/payment reconciliation.
+- Sourced FX, auditable price snapshots and plan margin monitoring.
 
 ## Release gate
-No real customer billing or provisioning until secret rotation, payment verification, provider authenticity, credential protection, idempotency, live provider readiness, backup recovery and security review are evidenced.
+Do not accept public payments or provision production customer servers until credential rotation/history review, encrypted instance credentials, canonical payment verification, provider readiness, idempotency, tenant isolation, migrations, security review, restore testing and staging E2E are evidenced.
 
-## Explicit non-claims
-This review did not inspect live provider accounts, Paystack configuration, deployed infrastructure, database contents, secret-manager state, or production traffic. Those remain unverified.
+## Non-claims
+Live provider accounts, Paystack configuration, secret manager, deployed infrastructure, production database contents, live headers, customer traffic and historical secret blobs were not inspected. These remain unverified.
