@@ -5,12 +5,12 @@ This is the single active delivery sequence. Existing Sprint 2 and Sprint 3 docu
 ## Phase 0 — Containment (P0)
 - [ ] Remove tracked `.env` and `.env.prod`; rotate all potentially exposed secrets and assess Git history.
 - [ ] Remove root SQLite database from version control after preserving any needed data and assessing its contents.
-- [ ] Remove hardcoded JWT fallback and require deployment configuration.
-- [ ] Fail closed on missing Paystack secret; remove mock success and automatic provisioning.
-- [ ] Make webhook signature verification reject missing secret/signature.
-- [ ] Disable mock provider success paths in production.
-- [ ] Remove credential logging and shared cloud-init password.
-- [ ] Fix ignore rules for environment files, databases, bytecode and generated artifacts.
+- [x] Remove hardcoded JWT fallback and require deployment configuration.
+- [x] Fail closed on missing Paystack secret; remove mock success and automatic provisioning.
+- [x] Make webhook signature verification reject missing secret/signature.
+- [x] Disable mock provider success paths in production.
+- [x] Remove credential logging and replace shared cloud-init password with per-instance bootstrap password.
+- [x] Fix ignore rules for environment files, databases, bytecode and generated artifacts.
 
 **Exit:** no tracked runtime secrets/data; no payment or provider success can be fabricated in production.
 
