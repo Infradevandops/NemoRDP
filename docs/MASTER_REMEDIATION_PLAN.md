@@ -6,6 +6,7 @@ This is the single active delivery sequence. Existing Sprint 2 and Sprint 3 docu
 - [ ] Remove tracked `.env` and `.env.prod`; rotate all potentially exposed secrets and assess Git history.
 - [ ] Remove root SQLite database from version control after preserving any needed data and assessing its contents.
 - [x] Remove hardcoded JWT fallback and require deployment configuration.
+- [x] Remove default database password and require deployment configuration.
 - [x] Fail closed on missing Paystack secret; remove mock success and automatic provisioning.
 - [x] Make webhook signature verification reject missing secret/signature.
 - [x] Disable mock provider success paths in production.
